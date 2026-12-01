@@ -13,501 +13,371 @@
         font-family: Arial, sans-serif;
         background: radial-gradient(circle at top, #003300 0%, #000000 55%, #000000 100%);
         color: #eaffff;
+        overflow: hidden;
     }
 
     #app {
         height: 100vh;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
         box-sizing: border-box;
-        padding: 10px;
+        padding: 12px;
+        max-width: 520px;
+        margin: 0 auto;
     }
 
     h1 {
-        font-size: 7vw;
+        font-size: 6vw;
         color: #00eaff;
         text-shadow: 0 0 12px #00eaff, 0 0 25px #00eaff;
-        margin: 5px 0 15px 0;
+        margin: 0 0 10px 0;
         text-align: center;
+        letter-spacing: 1px;
     }
 
-    .screen {
-        width: 100%;
-        max-width: 480px;
-        box-sizing: border-box;
-    }
+    .hidden { display: none !important; }
 
-    .hidden {
-        display: none;
+    /* ---------- SETUP ---------- */
+    #setupScreen {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        flex: 1;
     }
 
     .sectionLabel {
-        font-size: 4.5vw;
+        font-size: 4.4vw;
         color: #88ff88;
         text-shadow: 0 0 8px #00ff55;
-        margin: 10px 0 5px 0;
+        margin: 8px 0 4px 0;
         text-align: center;
     }
 
-    .pillBtn, .btn {
-        border: none;
-        cursor: pointer;
-        transition: 0.15s;
-        color: white;
-        background: #111;
-        box-shadow: 0 0 12px #00eaff inset, 0 0 12px #00eaff;
-        border-radius: 999px;
-        padding: 10px 16px;
-        font-size: 4.2vw;
-        width: 100%;
-        margin-top: 10px;
+    .hint {
+        font-size: 3.4vw;
+        opacity: 0.75;
+        text-align: center;
+        margin-bottom: 6px;
     }
 
-    .btn {
-        border-radius: 10px;
-        font-size: 4vw;
-    }
-
-    .pillBtn:active, .btn:active {
-        transform: scale(0.97);
-        box-shadow: 0 0 18px #00eaff inset, 0 0 22px #00eaff;
-    }
-
-    .inputRow {
-        display: flex;
-        gap: 8px;
-        margin: 5px 0;
-    }
+    .inputRow { display: flex; gap: 8px; margin: 4px 0; }
 
     .inputRow input {
         flex: 1;
-        padding: 8px;
+        padding: 10px;
         border-radius: 8px;
         border: 1px solid #00eaff;
         background: #020b0b;
         color: #eaffff;
         font-size: 4vw;
-        box-shadow: 0 0 6px #003344 inset;
     }
 
-    .smallLabel {
+    .btn {
+        border: none;
+        cursor: pointer;
+        color: white;
+        background: #111;
+        box-shadow: 0 0 12px #00eaff inset, 0 0 12px #00eaff;
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-size: 4.4vw;
+        width: 100%;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .privacyLink {
+        margin: 14px 0 4px;
+        text-align: center;
         font-size: 3.4vw;
-        opacity: 0.8;
+    }
+
+    .privacyLink a {
+        color: #88ff88;
+        text-decoration: none;
+        border-bottom: 1px solid #88ff8866;
+    }
+
+    .privacyLink a:active { color: #eaffff; }
+
+    /* ---------- GAME ---------- */
+    #gameScreen {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+    }
+
+    #scorePanel {
+        background: rgba(0, 0, 0, 0.6);
+        border: 2px solid #00eaff;
+        border-radius: 16px;
+        box-shadow: 0 0 18px #00eaff inset;
+        padding: 10px 12px;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    #playerName {
+        font-size: 4.6vw;
+        color: #00eaff;
+        text-shadow: 0 0 10px #00eaff;
+        font-weight: bold;
+    }
+
+    #score {
+        font-size: 17vw;
+        line-height: 1;
+        font-weight: bold;
+        color: #eaffff;
+        text-shadow: 0 0 18px #00eaff;
+        margin: 2px 0;
+    }
+
+    #score.bump { animation: bump 0.3s ease-out; }
+
+    @keyframes bump {
+        0% { transform: scale(1); }
+        45% { transform: scale(1.14); }
+        100% { transform: scale(1); }
+    }
+
+    #dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        justify-content: center;
+        margin: 6px 0 2px 0;
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #2b6b3a;
+        box-shadow: 0 0 6px #4dff88;
+    }
+
+    .dot.spent {
+        background: #1a2b1f;
+        box-shadow: none;
+    }
+
+    #lastEvent {
+        font-size: 3.8vw;
+        min-height: 1.3em;
+        color: #ffe066;
         margin-top: 4px;
     }
 
-    /* GAME AREA */
-
-    #gameAreaWrapper {
-        width: 100%;
-        max-width: 480px;
-        aspect-ratio: 9 / 16;
-        position: relative;
-        border-radius: 20px;
-        background: linear-gradient(to bottom, #001a00 0%, #000000 100%);
-        box-shadow: 0 0 18px #00eaff;
-        overflow: hidden;
-        margin: 0 auto;
+    #pad {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        flex: 1;
+        min-height: 0;
     }
 
-    #gameArea {
-        position: absolute;
-        inset: 0;
-    }
-
-    .zone {
-        position: absolute;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    .padBtn {
+        border: 2px solid #ffffff33;
+        border-radius: 14px;
+        font-size: 4.4vw;
+        font-weight: bold;
+        color: #000;
         cursor: pointer;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-size: 3vw;
+        line-height: 1.15;
+        padding: 4px;
         text-align: center;
-        color: #000;
-        font-weight: bold;
         user-select: none;
     }
 
-    /* Base colours */
-    .zone.yellow {
-        background: #ffe066;
-        box-shadow: 0 0 12px #ffe066;
-    }
+    .padBtn:active { transform: scale(0.96); }
 
-    .zone.blue {
-        background: #4da6ff;
-        box-shadow: 0 0 12px #4da6ff;
-    }
-
-    /* Multiplier (green) */
-    .zone.multiplier {
-        background: #4dff88 !important;
-        box-shadow: 0 0 16px #4dff88;
-        border: 2px solid #ffffff;
-    }
-
-    /* Danger (red) */
-    .zone.danger {
-        background: #ff4d4d !important;
-        box-shadow: 0 0 16px #ff4d4d;
-        border: 2px solid #ffffff;
-    }
-
-    .zone.flash {
-        animation: flash 0.25s ease-out;
-    }
-
-    @keyframes flash {
-        0% { transform: scale(1); opacity: 1; }
-        50% { transform: scale(0.96); opacity: 0.7; }
-        100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Layout of zones (phone as nets) */
-
-    /* Top two slender rectangles (behind stumps) */
-    #zoneTopOff {
-        top: 2%;
-        left: 5%;
-        width: 42%;
-        height: 8%;
-    }
-    #zoneTopLeg {
-        top: 2%;
-        right: 5%;
-        width: 42%;
-        height: 8%;
-    }
-
-    /* Left side – 3 zones */
-    #zoneLeft1 {
-        top: 14%;
-        left: 2%;
-        width: 18%;
-        height: 18%;
-    }
-    #zoneLeft2 {
-        top: 34%;
-        left: 2%;
-        width: 18%;
-        height: 18%;
-    }
-    #zoneLeft3 {
-        top: 54%;
-        left: 2%;
-        width: 18%;
-        height: 18%;
-    }
-
-    /* Right side – 3 zones */
-    #zoneRight1 {
-        top: 14%;
-        right: 2%;
-        width: 18%;
-        height: 18%;
-    }
-    #zoneRight2 {
-        top: 34%;
-        right: 2%;
-        width: 18%;
-        height: 18%;
-    }
-    #zoneRight3 {
-        top: 54%;
-        right: 2%;
-        width: 18%;
-        height: 18%;
-    }
-
-    /* Bottom – one big rectangle (in front) */
-    #zoneBottom {
-        bottom: 3%;
-        left: 10%;
-        width: 80%;
-        height: 14%;
-    }
-
-    /* Info panel in the middle */
-    #infoPanel {
-        position: absolute;
-        top: 20%;
-        left: 22%;
-        width: 56%;
-        height: 50%;
-        border-radius: 16px;
-        background: rgba(0, 0, 0, 0.75);
-        box-shadow: 0 0 14px #003344 inset;
-        padding: 10px;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        color: #eaffff;
-        text-align: center;
-    }
-
-    #infoPlayer {
-        font-size: 4.2vw;
-        color: #00eaff;
-        text-shadow: 0 0 8px #00eaff;
-    }
-
-    #infoBalls, #infoScore {
-        font-size: 3.6vw;
-        margin-top: 4px;
-    }
-
-    #infoLast {
+    .padBtn small {
         font-size: 3.4vw;
-        margin-top: 8px;
-        line-height: 1.4;
-    }
-
-    #softHardHint {
-        font-size: 3.2vw;
-        opacity: 0.8;
-        margin-top: 6px;
-    }
-
-    #multiplierInfo {
-        font-size: 3.2vw;
-        margin-top: 4px;
-        color: #4dff88;
-    }
-
-    #dangerInfo {
-        font-size: 3.2vw;
+        font-weight: bold;
+        opacity: 0.75;
+        display: block;
         margin-top: 2px;
-        color: #ff4d4d;
     }
 
-    #nextPlayerBtn {
+    .top { background: #4dff88; box-shadow: 0 0 16px #4dff88; }
+    .back { background: #ffb04d; box-shadow: 0 0 16px #ffb04d; }
+    .bonus { background: #ffe066; box-shadow: 0 0 18px #ffe066; }
+    .out { background: #ff4d4d; box-shadow: 0 0 16px #ff4d4d; }
+    .wide { background: #9fb4c4; box-shadow: 0 0 14px #9fb4c4; }
+    .nothing { background: #2f6f7a; color: #eaffff; box-shadow: 0 0 14px #00eaff; }
+
+    #soundBtn {
         margin-top: 8px;
-        font-size: 3.4vw;
-        padding: 6px 10px;
+        background: #111;
+        color: #00eaff;
+        border: 1px solid #00eaff;
+        border-radius: 10px;
+        padding: 8px;
+        font-size: 3.6vw;
+        cursor: pointer;
+        width: 100%;
     }
 
-    #scoreLog {
-        margin-top: 10px;
-        font-size: 3.4vw;
-        max-height: 20vh;
+    /* ---------- OVERLAYS ---------- */
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.88);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 500;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 440px;
+        background: #020b0b;
+        border-radius: 16px;
+        box-shadow: 0 0 20px #00eaff;
+        padding: 18px;
+        box-sizing: border-box;
+        text-align: center;
+        max-height: 88vh;
         overflow-y: auto;
     }
 
-    #scoreLog div {
-        margin-bottom: 4px;
-    }
-
-    #controlsRow {
-        display: flex;
-        gap: 8px;
-        margin-top: 8px;
-    }
-
-    #voiceToggleBtn,
-    #deadBallBtn,
-    #wideBtn {
-        font-size: 3.4vw;
-        padding: 6px 10px;
-    }
-
-    #wideBtn {
-        background: #444;
-        box-shadow: 0 0 10px #ffffff44;
-    }
-
-    #deadBallBtn {
-        background: #225522;
-        box-shadow: 0 0 10px #4dff8844;
-    }
-
-    /* RULES MODAL */
-    #rulesModalOverlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.8);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 999;
-    }
-
-    #rulesModal {
-        width: 90%;
-        max-width: 480px;
-        background: #020b0b;
-        border-radius: 16px;
-        box-shadow: 0 0 18px #00eaff;
-        padding: 16px;
-        box-sizing: border-box;
-        color: #eaffff;
-    }
-
-    #rulesModal h2 {
-        margin-top: 0;
-        font-size: 5vw;
+    .card h2 {
+        margin: 0 0 10px 0;
+        font-size: 6vw;
         color: #00eaff;
-        text-align: center;
+        text-shadow: 0 0 12px #00eaff;
     }
 
-    #rulesModal p, #rulesModal li {
-        font-size: 3.4vw;
-        line-height: 1.4;
+    .card p, .card li {
+        font-size: 3.9vw;
+        line-height: 1.45;
+        text-align: left;
     }
 
-    #rulesModal ul {
-        padding-left: 18px;
+    .card ul { padding-left: 20px; }
+
+    .bigScore {
+        font-size: 14vw;
+        font-weight: bold;
+        color: #eaffff;
+        text-shadow: 0 0 18px #00eaff;
+        margin: 6px 0;
     }
 
-    #closeRulesBtn {
-        margin-top: 10px;
-        width: 100%;
-        font-size: 4vw;
+    .tableRow {
+        display: flex;
+        justify-content: space-between;
+        font-size: 4.4vw;
+        padding: 6px 2px;
+        border-bottom: 1px solid #123;
     }
+
+    .tableRow.first { color: #ffe066; font-weight: bold; }
 </style>
 </head>
 <body>
 <div id="app">
-    <h1>Cricket Nets Duel</h1>
-    <!-- RULES MODAL -->
-    <div id="rulesModalOverlay">
-        <div id="rulesModal">
-            <h2>How to Play</h2>
-            <p>For the nets, backyards, driveways, hallways.</p>
+    <h1>CRICKET NETS DUEL</h1>
 
-            <p><strong>Setup</strong></p>
-            <ul>
-                <li>2 or more players (batter, bowler, scorer).</li>
-                <li>Use 4 markers to divide the area into zones.</li>
-                <li>Each player gets a set number of balls (e.g. 30).</li>
-            </ul>
-
-            <p><strong>How a ball works</strong></p>
-            <ul>
-                <li>Bowler delivers, batter hits, scorer taps the zone where the ball went.</li>
-                <li>Choose soft or hard shot when asked.</li>
-            </ul>
-
-            <p><strong>Special zones</strong></p>
-            <ul>
-                <li><span style="color:#4dff88;">Green zone</span> = double runs.</li>
-                <li><span style="color:#ff4d4d;">Red zone</span> = danger zone (automatic out).</li>
-            </ul>
-
-            <p><strong>Extras</strong></p>
-            <ul>
-            <li><strong>Out/Missed</strong>: If the batter is dismissed in real life or missed the ball tap this button.</li>
-            </ul>
-
-            <ul>
-                <li><strong>Wide +1</strong>: Add 1 run, no ball lost.</li>
-                <li><strong>Dead Ball Bonus</strong>: Batter keeps the ball on the pitch, it stops dead before touched by the bowler. Tap the DBB button. Next ball is a Free Hit.</li>
-            </ul>
-
-            <p><strong>Wickets</strong></p>
-            <ul>
-                <li>Danger zone = out.</li>
-                <li>Some shots have a chance of run out or catch.</li>
-            </ul>
-
-            <button id="closeRulesBtn" class="btn" onclick="closeRules()">Close</button>
-        </div>
-    </div>
-
-    <!-- SETUP SCREEN -->
-    <div id="setupScreen" class="screen">
+    <!-- SETUP -->
+    <div id="setupScreen">
         <div class="sectionLabel">Players</div>
-        <div class="smallLabel" style="text-align:center;">
-            Enter 2 or more names. Rotate roles in real life.
-        </div>
+        <div class="hint">2 or more. Take turns batting.</div>
+        <div class="inputRow"><input id="p1" placeholder="Player 1"></div>
+        <div class="inputRow"><input id="p2" placeholder="Player 2"></div>
+        <div class="inputRow"><input id="p3" placeholder="Player 3 (optional)"></div>
+        <div class="inputRow"><input id="p4" placeholder="Player 4 (optional)"></div>
+        <div class="inputRow"><input id="p5" placeholder="Player 5 (optional)"></div>
 
-        <div class="inputRow">
-            <input id="p1" placeholder="Player 1">
-        </div>
-        <div class="inputRow">
-            <input id="p2" placeholder="Player 2">
-        </div>
-        <div class="inputRow">
-            <input id="p3" placeholder="Player 3 (optional)">
-        </div>
-        <div class="inputRow">
-            <input id="p4" placeholder="Player 4 (optional)">
-        </div>
-        <div class="inputRow">
-            <input id="p5" placeholder="Player 5 (optional)">
-        </div>
+        <div class="hint" style="margin-top:10px;">Everyone gets 18 balls and starts on 100 points.</div>
 
-        <div class="sectionLabel">Balls per player</div>
-        <div class="inputRow">
-            <input id="ballsInput" type="number" min="6" max="60" value="30">
-        </div>
-        <div class="smallLabel" style="text-align:center;">
-            Default is 30 balls each.
-        </div>
+        <button class="btn" onclick="startGame()">Start</button>
+        <button class="btn" onclick="openRules()">Rules</button>
 
-        <button class="pillBtn" onclick="startGame()">Start Nets Duel</button>
-        <button class="btn" style="margin-top:8px;" onclick="openRules()">Rules</button>
+        <p class="privacyLink">
+            <a href="https://www.gyradio.com/CNDprivacy/" target="_blank" rel="noopener">Privacy policy</a>
+        </p>
     </div>
 
-    <!-- GAME SCREEN -->
-    <div id="gameScreen" class="screen hidden">
-        <div id="gameAreaWrapper">
-            <div id="gameArea">
-                <!-- Zones -->
-                <div id="zoneTopOff" class="zone yellow" data-zone="topOff">OFF BACK</div>
-                <div id="zoneTopLeg" class="zone blue" data-zone="topLeg">LEG BACK</div>
-
-                <div id="zoneLeft1" class="zone blue" data-zone="left1">OFF 1</div>
-                <div id="zoneLeft2" class="zone yellow" data-zone="left2">OFF 2</div>
-                <div id="zoneLeft3" class="zone blue" data-zone="left3">OFF 3</div>
-
-                <div id="zoneRight1" class="zone yellow" data-zone="right1">LEG 1</div>
-                <div id="zoneRight2" class="zone blue" data-zone="right2">LEG 2</div>
-                <div id="zoneRight3" class="zone yellow" data-zone="right3">LEG 3</div>
-
-                <div id="zoneBottom" class="zone blue" data-zone="bottom">STRAIGHT</div>
-
-                <!-- Info panel -->
-                <div id="infoPanel">
-                    <div id="infoPlayer">Player</div>
-                    <div id="infoBalls">Balls: 30</div>
-                    <div id="infoScore">Score: 0</div>
-                    <div id="infoLast">Tap where the ball went.</div>
-                    <div id="softHardHint">
-                        After tapping a zone, choose soft or hard shot.
-                    </div>
-                    <div id="multiplierInfo"></div>
-                    <div id="dangerInfo"></div>
-                    <button id="nextPlayerBtn" class="btn" onclick="nextPlayer()" style="display:none;">
-                        Next Player
-                    </button>
-                </div>
-            </div>
+    <!-- GAME -->
+    <div id="gameScreen" class="hidden">
+        <div id="scorePanel">
+            <div id="playerName">Player</div>
+            <div id="score">100</div>
+            <div id="dots"></div>
+            <div id="lastEvent"></div>
         </div>
 
-        <div id="controlsRow">
-    <button id="voiceToggleBtn" class="btn" onclick="toggleVoice()">Sound: ON</button>
-    <button id="deadBallBtn" class="btn" onclick="activateDeadBallBonus()">Dead Ball Bonus</button>
-    <button id="manualOutBtn" class="btn" onclick="manualOut()">Dot Ball/ Out</button>
-    <button id="wideBtn" class="btn" onclick="addWide()">Wide +1</button>
-</div>
+        <div id="pad">
+            <div class="padBtn top" onclick="hitTop()">TOP NETS<small>+30</small></div>
+            <div class="padBtn back" onclick="hitBack()">BACK NETS<small>-10</small></div>
+            <div class="padBtn bonus" onclick="hitBonus()">BONUS TARGET<small>reset to 100</small></div>
+            <div class="padBtn out" onclick="gotOut()">OUT<small>-25</small></div>
+            <div class="padBtn wide" onclick="wideBall()">WIDE<small>+10, no ball lost</small></div>
+            <div class="padBtn nothing" onclick="nothing()">NOTHING<small>next ball</small></div>
+        </div>
 
-
-        <div id="scoreLog"></div>
+        <button id="soundBtn" onclick="toggleSound()">Sound: ON</button>
     </div>
 </div>
+
+<!-- RULES -->
+<div id="rulesOverlay" class="overlay hidden">
+    <div class="card">
+        <h2>How to Play</h2>
+        <p>Put an object behind the bowler — a bag, a pad, a box. That's the bonus target.</p>
+        <p><strong>Each player gets 18 balls and starts on 100 points.</strong></p>
+        <ul>
+            <li><strong>Top nets (+30)</strong> — ball hits the ceiling net. The bowler can catch you off the rebound, and that counts as an out.</li>
+            <li><strong>Back nets (-10)</strong> — ball gets past you and hits the nets behind.</li>
+            <li><strong>Bonus target</strong> — you hit the object: back to 100 points.</li>
+            <li><strong>Out (-25)</strong> — a real dismissal, including caught off the nets.</li>
+            <li><strong>Wide (+10)</strong> — no ball used up.</li>
+            <li><strong>Nothing</strong> — anywhere else. No change.</li>
+        </ul>
+        <p><strong>If you're over 100 points, the bonus target becomes something to avoid</strong> — hitting it drags you back down to 100.</p>
+        <p>Score can't go below 0. Highest score at the end wins.</p>
+        <button class="btn" onclick="closeRules()">Close</button>
+        <p class="privacyLink">
+            <a href="https://www.gyradio.com/CNDprivacy/" target="_blank" rel="noopener">Privacy policy</a>
+        </p>
+    </div>
+</div>
+
+<!-- TURN END -->
+<div id="turnOverlay" class="overlay hidden">
+    <div class="card">
+        <h2 id="turnName">Player</h2>
+        <p style="text-align:center;margin:0;">Innings over</p>
+        <div class="bigScore" id="turnScore">0</div>
+        <button class="btn" onclick="nextPlayer()">Next Player</button>
+    </div>
+</div>
+
+<!-- GAME END -->
+<div id="endOverlay" class="overlay hidden">
+    <div class="card">
+        <h2>Final Scores</h2>
+        <div id="endTable"></div>
+        <button class="btn" onclick="playAgain()">Play Again</button>
+    </div>
+</div>
+
 <script>
-/* ---------- AUDIO ----------
-   Web Audio tones are the primary feedback: they need no speech engine and
-   work in every wrapper. */
-
+/* ---------- AUDIO ---------- */
 let actx = null;
 let soundOn = true;
-let voiceOn = true;
 
 function ensureCtx() {
     if (!actx) {
@@ -540,41 +410,30 @@ function cue(name) {
     if (!soundOn) return;
     switch (name) {
         case "out":
-            blip(320, 0, 0.16, "sawtooth", 0.2);
-            blip(220, 0.14, 0.22, "sawtooth", 0.2);
-            blip(140, 0.32, 0.4, "sawtooth", 0.2);
+            blip(320, 0, 0.15, "sawtooth", 0.2);
+            blip(210, 0.13, 0.2, "sawtooth", 0.2);
+            blip(130, 0.3, 0.4, "sawtooth", 0.2);
             break;
-        case "zero":
-            blip(180, 0, 0.1, "square", 0.12);
+        case "back":
+            blip(300, 0, 0.12, "square", 0.13);
+            blip(240, 0.1, 0.16, "square", 0.12);
             break;
-        case "four":
-            blip(523, 0, 0.09, "triangle", 0.16);
-            blip(659, 0.08, 0.09, "triangle", 0.16);
-            blip(784, 0.16, 0.16, "triangle", 0.18);
+        case "top":
+            blip(660, 0, 0.09, "triangle", 0.16);
+            blip(880, 0.09, 0.16, "triangle", 0.18);
             break;
-        case "six":
-            blip(523, 0, 0.08, "triangle", 0.16);
-            blip(659, 0.07, 0.08, "triangle", 0.16);
-            blip(784, 0.14, 0.08, "triangle", 0.16);
-            blip(1046, 0.21, 0.26, "triangle", 0.2);
-            break;
-        case "freehit":
-            blip(659, 0, 0.1, "sine", 0.16);
-            blip(988, 0.1, 0.2, "sine", 0.18);
+        case "bonus":
+            blip(523, 0, 0.08, "triangle", 0.17);
+            blip(659, 0.07, 0.08, "triangle", 0.17);
+            blip(784, 0.14, 0.08, "triangle", 0.17);
+            blip(1046, 0.21, 0.3, "triangle", 0.2);
             break;
         case "wide":
-            blip(392, 0, 0.12, "sine", 0.12);
+            blip(392, 0, 0.1, "sine", 0.11);
             break;
         default:
-            blip(440, 0, 0.08, "sine", 0.14);
+            blip(430, 0, 0.06, "sine", 0.1);
     }
-}
-
-function cueForOutcome(outcome) {
-    if (outcome.runs === 0) cue("zero");
-    else if (outcome.runs >= 6) cue("six");
-    else if (outcome.runs >= 4) cue("four");
-    else cue("run");
 }
 
 function unlockAudio() {
@@ -582,10 +441,7 @@ function unlockAudio() {
     if (ctx && ctx.state === "suspended") ctx.resume();
 }
 
-/* ---------- SPEECH ----------
-   A WebView has no speech engine, so native speech is attempted only in a real
-   browser. Everywhere else, speech is fetched as MP3 and played as plain media. */
-
+/* ---------- SPEECH ---------- */
 const IS_WEBVIEW = /;\s*wv\)/.test(navigator.userAgent) || !("speechSynthesis" in window);
 
 let ttsMode = IS_WEBVIEW ? "remote" : "native";
@@ -596,9 +452,8 @@ const ttsAudio = new Audio();
 ttsAudio.preload = "auto";
 
 function speakRemote(text) {
-    const clipped = text.slice(0, 190);
     ttsAudio.src = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=" +
-        encodeURIComponent(clipped);
+        encodeURIComponent(text.slice(0, 180));
     const p = ttsAudio.play();
     if (p && p.catch) p.catch(function () {});
 }
@@ -606,7 +461,7 @@ function speakRemote(text) {
 function speakNative(text, onFail) {
     try {
         const utter = new SpeechSynthesisUtterance(text);
-        utter.rate = 1;
+        utter.rate = 1.05;
         utter.pitch = 1;
         utter.volume = 1;
         utter.onstart = function () { ttsStarted = true; };
@@ -614,15 +469,12 @@ function speakNative(text, onFail) {
         if (!ttsStarted) {
             clearTimeout(ttsProbe);
             ttsProbe = setTimeout(function () {
-                if (!ttsStarted) {
-                    ttsMode = "remote";
-                    if (onFail) onFail();
-                }
+                if (!ttsStarted) { ttsMode = "remote"; if (onFail) onFail(); }
             }, 1500);
         }
 
         const voices = speechSynthesis.getVoices();
-        const preferred = voices.find(v => /english|child|male/i.test(v.name));
+        const preferred = voices.find(v => /english|male|child/i.test(v.name));
         if (preferred) utter.voice = preferred;
 
         setTimeout(function () {
@@ -635,8 +487,7 @@ function speakNative(text, onFail) {
 }
 
 function speak(text) {
-    if (!soundOn || !voiceOn) return;
-
+    if (!soundOn) return;
     if (ttsMode === "native") {
         speakNative(text, function () { speakRemote(text); });
     } else {
@@ -644,16 +495,13 @@ function speak(text) {
     }
 }
 
-function toggleVoice() {
+function toggleSound() {
     soundOn = !soundOn;
-    voiceOn = soundOn;
-    document.getElementById("voiceToggleBtn").innerText = soundOn ? "Sound: ON" : "Sound: OFF";
-    if (!soundOn) {
+    document.getElementById("soundBtn").innerText = soundOn ? "Sound: ON" : "Sound: OFF";
+    if (soundOn) { unlockAudio(); cue("default"); }
+    else {
         try { ttsAudio.pause(); } catch (e) {}
         try { speechSynthesis.cancel(); } catch (e) {}
-    } else {
-        unlockAudio();
-        cue("run");
     }
 }
 
@@ -663,31 +511,26 @@ if ("speechSynthesis" in window) {
     speechSynthesis.getVoices();
 }
 
+/* ---------- STATE ---------- */
+const BALLS_PER_PLAYER = 18;
+const START_SCORE = 100;
+const TOP_NET_BONUS = 30;
+const OUT_COST = 25;
+const BACK_NET_COST = 10;
+const WIDE_BONUS = 10;
 
-/* STATE */
 let players = [];
-let currentPlayerIndex = 0;
-let ballsPerPlayer = 30;
+let scores = [];
+let currentIndex = 0;
 let ballsLeft = 0;
-let currentScore = 0;
+let score = START_SCORE;
 
-let multiplierZoneId = null;
-let dangerZoneId = null;
+/* ---------- SETUP ---------- */
+function openRules() { document.getElementById("rulesOverlay").classList.remove("hidden"); }
+function closeRules() { document.getElementById("rulesOverlay").classList.add("hidden"); }
 
-let freeHitActive = false;      // next ball is a free hit
-let deadBallArmed = false;      // Dead Ball Bonus has been activated
-
-/* RULES MODAL */
-function openRules() {
-    document.getElementById("rulesModalOverlay").style.display = "flex";
-}
-function closeRules() {
-    document.getElementById("rulesModalOverlay").style.display = "none";
-}
-
-/* START GAME */
 function startGame() {
-    unlockAudio();   // unlock on first tap
+    unlockAudio();
 
     const names = [
         document.getElementById("p1").value.trim() || "Player 1",
@@ -697,424 +540,157 @@ function startGame() {
         document.getElementById("p5").value.trim()
     ].filter(n => n && n.length > 0);
 
-
     if (names.length < 2) {
         alert("Please enter at least 2 player names.");
         return;
     }
 
     players = names;
-    const ballsInput = parseInt(document.getElementById("ballsInput").value, 10);
-    ballsPerPlayer = (!isNaN(ballsInput) && ballsInput > 0) ? ballsInput : 30;
+    scores = players.map(() => START_SCORE);
+    currentIndex = 0;
 
     document.getElementById("setupScreen").classList.add("hidden");
     document.getElementById("gameScreen").classList.remove("hidden");
-
-    currentPlayerIndex = 0;
-    startPlayerTurn();
+    startTurn();
 }
 
-/* START TURN FOR CURRENT PLAYER */
-function startPlayerTurn() {
-    ballsLeft = ballsPerPlayer;
-    currentScore = 0;
-    freeHitActive = false;
-    deadBallArmed = false;
-    updateInfoPanel("Tap where the ball went.");
-    document.getElementById("nextPlayerBtn").style.display = "none";
-    document.getElementById("scoreLog").scrollTop = document.getElementById("scoreLog").scrollHeight;
-    setNewSpecialZones();
+function startTurn() {
+    ballsLeft = BALLS_PER_PLAYER;
+    score = START_SCORE;
+    document.getElementById("playerName").innerText = players[currentIndex];
+    document.getElementById("lastEvent").innerText = "";
+    renderScore();
+    renderDots();
 }
 
-/* UPDATE INFO PANEL */
-function updateInfoPanel(lastText) {
-    const playerName = players[currentPlayerIndex];
-    document.getElementById("infoPlayer").innerText = playerName;
-    document.getElementById("infoBalls").innerText = "Balls: " + ballsLeft;
-    document.getElementById("infoScore").innerText = "Score: " + currentScore;
-    if (lastText) {
-        document.getElementById("infoLast").innerText = lastText;
-        speak(lastText);
+/* ---------- RENDER ---------- */
+function renderScore() {
+    const el = document.getElementById("score");
+    el.innerText = score;
+    el.classList.remove("bump");
+    void el.offsetWidth;
+    el.classList.add("bump");
+}
+
+function renderDots() {
+    const box = document.getElementById("dots");
+    box.innerHTML = "";
+    for (let i = 0; i < BALLS_PER_PLAYER; i++) {
+        const d = document.createElement("div");
+        d.className = "dot" + (i < BALLS_PER_PLAYER - ballsLeft ? " spent" : "");
+        box.appendChild(d);
     }
 }
 
-/* SPECIAL ZONES: MULTIPLIER + DANGER */
-function setNewSpecialZones() {
-    const zones = Array.from(document.querySelectorAll(".zone"));
-    zones.forEach(z => {
-        z.classList.remove("multiplier");
-        z.classList.remove("danger");
-    });
-
-    const ids = zones.map(z => z.id);
-    if (ids.length < 2) return;
-
-    const multiplierIndex = Math.floor(Math.random() * ids.length);
-    let dangerIndex = Math.floor(Math.random() * ids.length);
-    while (dangerIndex === multiplierIndex) {
-        dangerIndex = Math.floor(Math.random() * ids.length);
-    }
-
-    multiplierZoneId = ids[multiplierIndex];
-    dangerZoneId = ids[dangerIndex];
-
-    const multZone = document.getElementById(multiplierZoneId);
-    const dangerZone = document.getElementById(dangerZoneId);
-
-    if (multZone) multZone.classList.add("multiplier");
-    if (dangerZone) dangerZone.classList.add("danger");
-
-    const multLabel = multZone ? multZone.innerText : "";
-    const dangerLabel = dangerZone ? dangerZone.innerText : "";
-
-    document.getElementById("multiplierInfo").innerText =
-        "Green zone (double runs): " + multLabel;
-    document.getElementById("dangerInfo").innerText =
-        "Red zone (danger out): " + dangerLabel;
+function say(text) {
+    document.getElementById("lastEvent").innerText = text;
+    speak(text);
 }
 
-/* FREE HIT VISUALS */
-function applyFreeHitMode() {
-    const zones = document.querySelectorAll(".zone");
-    zones.forEach(z => {
-        z.classList.remove("danger");
-        z.classList.add("multiplier");
-    });
-
-    document.getElementById("multiplierInfo").innerText =
-        "FREE HIT! All zones are power zones.";
-    document.getElementById("dangerInfo").innerText = "";
-}
-
-function clearFreeHitMode() {
-    const zones = document.querySelectorAll(".zone");
-    zones.forEach(z => {
-        z.classList.remove("multiplier");
-    });
-}
-
-/* DEAD BALL BONUS BUTTON */
-function activateDeadBallBonus() {
-    if (ballsLeft <= 0) return;
-    if (freeHitActive) return; // already in free hit
-    deadBallArmed = true;
-    freeHitActive = true;
-    applyFreeHitMode();
-    cue("freehit");
-    updateInfoPanel("Dead Ball Bonus! Next ball is a FREE HIT.");
-}
-
-/* ZONE CLICK HANDLER */
-document.querySelectorAll(".zone").forEach(zone => {
-    zone.addEventListener("click", () => {
-        if (ballsLeft <= 0) return;
-
-        const zoneKey = zone.getAttribute("data-zone");
-
-        const isHard = confirm("Hard shot? (OK = Hard, Cancel = Soft)");
-
-        let outcome = getOutcome(zoneKey, isHard);
-
-        const zoneId = zone.id;
-        const isDanger = (zoneId === dangerZoneId);
-        const isMultiplier = (zoneId === multiplierZoneId);
-
-        if (isDanger && !freeHitActive) {
-            outcome.runs = 0;
-            outcome.text = players[currentPlayerIndex] +
-                " hits it straight to the fielder in the danger zone. OUT!";
-        } else {
-            if ((isMultiplier || freeHitActive) && outcome.runs > 0) {
-                outcome.runs *= 2;
-                outcome.text += " Power zone! Runs doubled.";
-            }
-
-            const wicketRoll = Math.random();
-            if (!isDanger && !freeHitActive) {
-                if (!isHard && wicketRoll < 0.05) {
-                    outcome.runs = 0;
-                    outcome.text = players[currentPlayerIndex] +
-                        " hesitates… run out chance… OUT!";
-                } else if (isHard && wicketRoll < 0.08) {
-                    outcome.runs = 0;
-                    outcome.text = players[currentPlayerIndex] +
-                        " goes big… but it's caught on the boundary! OUT!";
-                }
-            }
-        }
-
-        currentScore += outcome.runs;
-
-        // Only reduce balls if this is not a Free Hit
-        if (!freeHitActive) {
-            ballsLeft--;
-        }
-
-        zone.classList.add("flash");
-        setTimeout(() => zone.classList.remove("flash"), 200);
-
-        if (outcome.text.indexOf("OUT") !== -1) {
-            cue("out");
-        } else {
-            cueForOutcome(outcome);
-        }
-
-        updateInfoPanel(outcome.text);
-
-        // After the ball, if this was a Free Hit, clear it
-        if (freeHitActive) {
-            freeHitActive = false;
-            deadBallArmed = false;
-            clearFreeHitMode();
-            setNewSpecialZones();
-        } else {
-            if (ballsLeft <= 0) {
-                endPlayerTurn();
-            } else {
-                setNewSpecialZones();
-            }
-        }
-    });
-});
-
-/* OUTCOME LOGIC (with hooks for multiple outcomes) */
-function getOutcome(zoneKey, isHard) {
-    const playerName = players[currentPlayerIndex];
-
-    switch (zoneKey) {
-
-        case "topOff":
-            if (!isHard) {
-                const options = [
-                    { runs: 1, text: playerName + " dabs it fine on the off side for 1." },
-                    { runs: 0, text: playerName + " finds the slips. No run." },
-                    { runs: 2, text: playerName + " guides it wide of third man for 2." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 4, text: playerName + " lifts it over the keeper for 4!" },
-                    { runs: 6, text: playerName + " smashes it straight back for 6!" },
-                    { runs: 0, text: playerName + " skies it… OUT caught behind!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "topLeg":
-            if (!isHard) {
-                const options = [
-                    { runs: 1, text: playerName + " glances it down leg for a single." },
-                    { runs: 0, text: playerName + " finds the keeper's stretched glove. No run." },
-                    { runs: 2, text: playerName + " tucks it fine for 2." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 4, text: playerName + " ramps it past fine leg for 4!" },
-                    { runs: 6, text: playerName + " scoops it over the keeper for 6!" },
-                    { runs: 2, text: playerName + " paddles it wide of fine leg for 2!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "left1":
-            if (!isHard) {
-                const options = [
-                    { runs: 2, text: playerName + " nudges it behind point for 2." },
-                    { runs: 1, text: playerName + " steers it late for a single." },
-                    { runs: 1, text: playerName + " takes a cheeky single!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 6, text: playerName + " launches a big cut shot for 6!" },
-                    { runs: 4, text: playerName + " slashes it square for 4!" },
-                    { runs: 2, text: playerName + " finds the boundary fielder, back for 2!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "left2":
-            if (!isHard) {
-                const options = [
-                    { runs: 2, text: playerName + " works it into the covers for 2." },
-                    { runs: 1, text: playerName + " finds the gap for a single." },
-                    { runs: 0, text: playerName + " hits it straight to the fielder. No run." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 4, text: playerName + " drives through mid-off for 4!" },
-                    { runs: 6, text: playerName + " lofts it beautifully for 6!" },
-                    { runs: 2, text: playerName + " forces a misfield, they scamper for 2!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "left3":
-            if (!isHard) {
-                const options = [
-                    { runs: 1, text: playerName + " tucks it off the pads for 1." },
-                    { runs: 0, text: playerName + " hits it straight to the fielder. No run." },
-                    { runs: 2, text: playerName + " straight bats it nicely for 2." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 3, text: playerName + " drives it past long off for 3." },
-                    { runs: 4, text: playerName + " drills it through mid-on for 4!" },
-                    { runs: 1, text: playerName + " hits it straight to the fielder for a single" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "right1":
-            if (!isHard) {
-                const options = [
-                    { runs: 2, text: playerName + " guides it in front of fine leg for 2." },
-                    { runs: 1, text: playerName + " nudges it around the corner for 1." },
-                    { runs: 0, text: playerName + " hits it straight to the fielder. No run." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 6, text: playerName + " hooks it over square leg for 6!" },
-                    { runs: 4, text: playerName + " pulls it hard for 4!" },
-                    { runs: 2, text: playerName + " hits it wide of the fielder, back for 2!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "right2":
-            if (!isHard) {
-                const options = [
-                    { runs: 2, text: playerName + " pushes it towards cow corner for 2." },
-                    { runs: 1, text: playerName + " clips it off the pads for a single." },
-                    { runs: 0, text: playerName + " hits it straight to the fielder. No run." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 4, text: playerName + " drives square through mid wicket for 4!" },
-                    { runs: 6, text: playerName + " launches it over mid-wicket for 6!" },
-                    { runs: 2, text: playerName + " hits it wide of the fielder for 2." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "right3":
-            if (!isHard) {
-                const options = [
-                    { runs: 1, text: playerName + " steers it to mid on for a single." },
-                    { runs: 0, text: playerName + " finds the fielder. No run." },
-                    { runs: 5, text: playerName + " takes a sneaky single & 4 overthrows for 5 runs!" },
-                    { runs: 2, text: playerName + " works it nicely for 2." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 3, text: playerName + " carves it out to deep mid-wicket for 3." },
-                    { runs: 4, text: playerName + " smashes it through mid-wicket for 4!" },
-                    { runs: 6, text: playerName + " pulls off a massive hit for 6!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        case "bottom":
-            if (!isHard) {
-                const options = [
-                    { runs: 1, text: playerName + " blocks it back down the pitch for 1." },
-                    { runs: 0, text: playerName + " smashes into the stumps. No run." },
-                    { runs: 2, text: playerName + " pushes it past the bowler for 2." }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            } else {
-                const options = [
-                    { runs: 4, text: playerName + " smashes a straight drive for 4!" },
-                    { runs: 6, text: playerName + " launches it straight back for 6!" },
-                    { runs: 3, text: playerName + " finds the gap down to the boundary, back for 3!" }
-                ];
-                return options[Math.floor(Math.random() * options.length)];
-            }
-            break;
-
-        default:
-            return { runs: 0, text: playerName + " lets it go. No run." };
-    }
-}
-
-
-/* WIDE BUTTON */
-function addWide() {
-    if (ballsLeft <= 0) return;
-    currentScore += 1;
-    cue("wide");
-    updateInfoPanel("Wide ball. +1 run, no ball lost.");
-}
-function manualOut() {
-    if (ballsLeft <= 0) return;
-
-    ballsLeft--;  // ball counts
-    cue("zero");
-    updateInfoPanel("No runs added.");
-
-    // If that was the last ball, end the turn
+/* ---------- BALL ACTIONS ---------- */
+function spendBall() {
+    ballsLeft--;
+    renderDots();
     if (ballsLeft <= 0) {
-        endPlayerTurn();
+        endTurn();
+        return true;
     }
+    return false;
 }
 
-
-/* END OF PLAYER TURN */
-function endPlayerTurn(skipMessage = false) {
-    const playerName = players[currentPlayerIndex];
-    const log = document.getElementById("scoreLog");
-
-    const entry = document.createElement("div");
-    entry.innerText = playerName + " scored " + currentScore + " runs (" + ballsPerPlayer + " balls).";
-    log.appendChild(entry);
-
-    // Save score
-    if (typeof playerScores !== "undefined") {
-        playerScores[currentPlayerIndex] = currentScore;
-    }
-
-    // If this is the last player, show final scores at the top
-    if (currentPlayerIndex === players.length - 1) {
-        let summary = "Final scores: ";
-        players.forEach((p, i) => {
-            summary += `${p}: ${playerScores[i]}  `;
-        });
-        updateInfoPanel(summary.trim());
-        return;
-    }
-
-    // Otherwise continue normally
-    if (!skipMessage) {
-        updateInfoPanel(playerName + "'s turn is over.");
-    }
-
-    document.getElementById("nextPlayerBtn").style.display = "block";
+function hitTop() {
+    if (ballsLeft <= 0) return;
+    score += TOP_NET_BONUS;
+    cue("top");
+    say("Top nets! Plus thirty.");
+    renderScore();
+    spendBall();
 }
 
+function hitBack() {
+    if (ballsLeft <= 0) return;
+    score = Math.max(0, score - BACK_NET_COST);
+    cue("back");
+    say("Back nets. Minus ten.");
+    renderScore();
+    spendBall();
+}
 
+function hitBonus() {
+    if (ballsLeft <= 0) return;
+    score = START_SCORE;
+    cue("bonus");
+    say("Bonus target! Back to a hundred!");
+    renderScore();
+    spendBall();
+}
 
-/* NEXT PLAYER */
+function gotOut() {
+    if (ballsLeft <= 0) return;
+    score = Math.max(0, score - OUT_COST);
+    cue("out");
+    say("Out! Minus twenty-five.");
+    renderScore();
+    spendBall();
+}
+
+function wideBall() {
+    if (ballsLeft <= 0) return;
+    score += WIDE_BONUS;
+    cue("wide");
+    say("Wide. Plus ten.");
+    renderScore();
+}
+
+function nothing() {
+    if (ballsLeft <= 0) return;
+    cue("default");
+    say("");
+    spendBall();
+}
+
+/* ---------- TURN / GAME END ---------- */
+function endTurn() {
+    scores[currentIndex] = score;
+    document.getElementById("turnName").innerText = players[currentIndex];
+    document.getElementById("turnScore").innerText = score;
+    document.getElementById("turnOverlay").classList.remove("hidden");
+    speak(players[currentIndex] + " finishes on " + score + ".");
+}
+
 function nextPlayer() {
-    if (currentPlayerIndex >= players.length - 1) return;
-    currentPlayerIndex++;
-    startPlayerTurn();
+    document.getElementById("turnOverlay").classList.add("hidden");
+    currentIndex++;
+    if (currentIndex >= players.length) {
+        showFinal();
+    } else {
+        startTurn();
+    }
+}
+
+function showFinal() {
+    const rows = players.map((p, i) => ({ name: p, score: scores[i] }))
+        .sort((a, b) => b.score - a.score);
+
+    const table = document.getElementById("endTable");
+    table.innerHTML = "";
+    rows.forEach((r, i) => {
+        const div = document.createElement("div");
+        div.className = "tableRow" + (i === 0 ? " first" : "");
+        div.innerHTML = "<span>" + (i + 1) + ". " + r.name + "</span><span>" + r.score + "</span>";
+        table.appendChild(div);
+    });
+
+    document.getElementById("endOverlay").classList.remove("hidden");
+    speak(rows[0].name + " wins with " + rows[0].score + "!");
+}
+
+function playAgain() {
+    document.getElementById("endOverlay").classList.add("hidden");
+    document.getElementById("gameScreen").classList.add("hidden");
+    document.getElementById("setupScreen").classList.remove("hidden");
 }
 </script>
-
 </body>
 </html>
 
