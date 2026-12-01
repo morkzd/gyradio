@@ -18,21 +18,24 @@
 
     #app {
         height: 100vh;
+        height: 100dvh;
         display: flex;
         flex-direction: column;
         box-sizing: border-box;
-        padding: 12px;
-        max-width: 520px;
+        padding: clamp(6px, 1.6vmin, 14px);
+        width: 100%;
+        max-width: min(520px, 100%);
         margin: 0 auto;
     }
 
     h1 {
-        font-size: 6vw;
+        font-size: clamp(15px, 5.4vmin, 30px);
         color: #00eaff;
         text-shadow: 0 0 12px #00eaff, 0 0 25px #00eaff;
-        margin: 0 0 10px 0;
+        margin: 0 0 clamp(4px, 1.4vmin, 12px) 0;
         text-align: center;
         letter-spacing: 1px;
+        flex: 0 0 auto;
     }
 
     .hidden { display: none !important; }
@@ -43,33 +46,35 @@
         flex-direction: column;
         overflow-y: auto;
         flex: 1;
+        min-height: 0;
     }
 
     .sectionLabel {
-        font-size: 4.4vw;
+        font-size: clamp(13px, 4.2vmin, 21px);
         color: #88ff88;
         text-shadow: 0 0 8px #00ff55;
-        margin: 8px 0 4px 0;
+        margin: clamp(4px, 1.2vmin, 10px) 0 4px 0;
         text-align: center;
     }
 
     .hint {
-        font-size: 3.4vw;
+        font-size: clamp(11px, 3.2vmin, 16px);
         opacity: 0.75;
         text-align: center;
         margin-bottom: 6px;
     }
 
-    .inputRow { display: flex; gap: 8px; margin: 4px 0; }
+    .inputRow { display: flex; gap: 8px; margin: clamp(2px, 0.8vmin, 5px) 0; }
 
     .inputRow input {
         flex: 1;
-        padding: 10px;
+        padding: clamp(6px, 1.6vmin, 11px);
         border-radius: 8px;
         border: 1px solid #00eaff;
         background: #020b0b;
         color: #eaffff;
-        font-size: 4vw;
+        font-size: clamp(13px, 3.8vmin, 19px);
+        min-width: 0;
     }
 
     .btn {
@@ -79,19 +84,20 @@
         background: #111;
         box-shadow: 0 0 12px #00eaff inset, 0 0 12px #00eaff;
         border-radius: 10px;
-        padding: 14px 16px;
-        font-size: 4.4vw;
+        padding: clamp(9px, 2.4vmin, 16px) 16px;
+        font-size: clamp(13px, 4vmin, 20px);
         width: 100%;
-        margin-top: 10px;
+        margin-top: clamp(6px, 1.6vmin, 11px);
         font-weight: bold;
     }
 
     .btn:active { transform: scale(0.97); }
 
     .privacyLink {
-        margin: 14px 0 4px;
+        margin: clamp(8px, 2vmin, 15px) 0 4px;
         text-align: center;
-        font-size: 3.4vw;
+        font-size: clamp(11px, 3.2vmin, 16px);
+        flex: 0 0 auto;
     }
 
     .privacyLink a {
@@ -115,20 +121,21 @@
         border: 2px solid #00eaff;
         border-radius: 16px;
         box-shadow: 0 0 18px #00eaff inset;
-        padding: 10px 12px;
+        padding: clamp(5px, 1.4vmin, 12px) clamp(8px, 2vmin, 14px);
         text-align: center;
-        margin-bottom: 8px;
+        margin-bottom: clamp(4px, 1.2vmin, 9px);
+        flex: 0 0 auto;
     }
 
     #playerName {
-        font-size: 4.6vw;
+        font-size: clamp(13px, 4.2vmin, 21px);
         color: #00eaff;
         text-shadow: 0 0 10px #00eaff;
         font-weight: bold;
     }
 
     #score {
-        font-size: 17vw;
+        font-size: clamp(38px, 15vmin, 96px);
         line-height: 1;
         font-weight: bold;
         color: #eaffff;
@@ -147,14 +154,14 @@
     #dots {
         display: flex;
         flex-wrap: wrap;
-        gap: 5px;
+        gap: clamp(3px, 0.8vmin, 5px);
         justify-content: center;
-        margin: 6px 0 2px 0;
+        margin: clamp(3px, 1vmin, 7px) 0 2px 0;
     }
 
     .dot {
-        width: 12px;
-        height: 12px;
+        width: clamp(8px, 2.2vmin, 13px);
+        height: clamp(8px, 2.2vmin, 13px);
         border-radius: 50%;
         background: #2b6b3a;
         box-shadow: 0 0 6px #4dff88;
@@ -166,7 +173,7 @@
     }
 
     #lastEvent {
-        font-size: 3.8vw;
+        font-size: clamp(11px, 3.4vmin, 17px);
         min-height: 1.3em;
         color: #ffe066;
         margin-top: 4px;
@@ -175,7 +182,7 @@
     #pad {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        gap: clamp(5px, 1.4vmin, 9px);
         flex: 1;
         min-height: 0;
     }
@@ -183,7 +190,7 @@
     .padBtn {
         border: 2px solid #ffffff33;
         border-radius: 14px;
-        font-size: 4.4vw;
+        font-size: clamp(12px, 3.8vmin, 21px);
         font-weight: bold;
         color: #000;
         cursor: pointer;
@@ -192,15 +199,17 @@
         align-items: center;
         justify-content: center;
         line-height: 1.15;
-        padding: 4px;
+        padding: 3px;
         text-align: center;
         user-select: none;
+        min-height: 0;
+        overflow: hidden;
     }
 
     .padBtn:active { transform: scale(0.96); }
 
     .padBtn small {
-        font-size: 3.4vw;
+        font-size: clamp(9px, 2.8vmin, 14px);
         font-weight: bold;
         opacity: 0.75;
         display: block;
@@ -215,15 +224,16 @@
     .nothing { background: #2f6f7a; color: #eaffff; box-shadow: 0 0 14px #00eaff; }
 
     #soundBtn {
-        margin-top: 8px;
+        margin-top: clamp(5px, 1.4vmin, 9px);
         background: #111;
         color: #00eaff;
         border: 1px solid #00eaff;
         border-radius: 10px;
-        padding: 8px;
-        font-size: 3.6vw;
+        padding: clamp(5px, 1.4vmin, 9px);
+        font-size: clamp(11px, 3.2vmin, 16px);
         cursor: pointer;
         width: 100%;
+        flex: 0 0 auto;
     }
 
     /* ---------- OVERLAYS ---------- */
@@ -254,13 +264,13 @@
 
     .card h2 {
         margin: 0 0 10px 0;
-        font-size: 6vw;
+        font-size: clamp(19px, 5.6vmin, 30px);
         color: #00eaff;
         text-shadow: 0 0 12px #00eaff;
     }
 
     .card p, .card li {
-        font-size: 3.9vw;
+        font-size: clamp(13px, 3.6vmin, 18px);
         line-height: 1.45;
         text-align: left;
     }
@@ -268,7 +278,7 @@
     .card ul { padding-left: 20px; }
 
     .bigScore {
-        font-size: 14vw;
+        font-size: clamp(42px, 13vmin, 80px);
         font-weight: bold;
         color: #eaffff;
         text-shadow: 0 0 18px #00eaff;
@@ -278,12 +288,44 @@
     .tableRow {
         display: flex;
         justify-content: space-between;
-        font-size: 4.4vw;
+        font-size: clamp(14px, 4.2vmin, 21px);
         padding: 6px 2px;
         border-bottom: 1px solid #123;
     }
 
     .tableRow.first { color: #ffe066; font-weight: bold; }
+
+    /* ---------- HEIGHT-BASED ADJUSTMENTS ---------- */
+
+    /* Short viewports: trim the chrome so the pad keeps its room */
+    @media (max-height: 660px) {
+        h1 { font-size: clamp(13px, 4vmin, 20px); letter-spacing: 0.5px; }
+        #score { font-size: clamp(32px, 11vmin, 62px); }
+        #scorePanel { padding: 4px 10px; margin-bottom: 4px; }
+        #lastEvent { min-height: 1.1em; font-size: clamp(10px, 2.8vmin, 13px); }
+        .padBtn { font-size: clamp(11px, 3vmin, 16px); }
+        .padBtn small { font-size: clamp(9px, 2.2vmin, 11px); }
+        #soundBtn { margin-top: 4px; padding: 4px; }
+    }
+
+    /* Very short: the title costs more than it's worth */
+    @media (max-height: 470px) {
+        h1 { display: none; }
+        #dots { gap: 3px; }
+        .dot { width: 7px; height: 7px; }
+    }
+
+    /* Wide landscape: use the width, fewer rows, more breathing room */
+    @media (orientation: landscape) and (min-width: 620px) {
+        #app { max-width: 860px; }
+        #pad { grid-template-columns: repeat(3, 1fr); }
+        #score { font-size: clamp(34px, 12vmin, 76px); }
+    }
+
+    /* Tall narrow phones: let it use the extra height */
+    @media (min-aspect-ratio: 9/19) {
+        #score { font-size: clamp(44px, 17vmin, 104px); }
+    }
 </style>
 </head>
 <body>
